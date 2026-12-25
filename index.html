@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Gunjan bae</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #f9c6d6; /* baby pink */
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .box {
+    background: #fff5f8;
+    width: 90%;
+    max-width: 480px;
+    padding: 28px 24px;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(214, 90, 130, 0.3);
+    text-align: center;
+  }
+  h2 { color: #d6537f; margin-top: 0; }
+  button {
+    border: none;
+    border-radius: 30px;
+    padding: 12px 22px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 8px;
+    transition: transform 0.15s;
+  }
+  .apology { background: #ff7eaa; color: #fff; }
+  .apology:hover { transform: scale(1.05); }
+  .leave { background: #b0b0b0; color: #fff; }
+  .love { background: #e0245e; color: #fff; }
+  .shush { background: #999; color: #fff; }
+  .runner { position: fixed; }
+  #message {
+    display: none;
+    margin-top: 16px;
+    text-align: left;
+    color: #6b2a42;
+    line-height: 1.6;
+    background: #ffe3ec;
+    padding: 16px;
+    border-radius: 14px;
+  }
+  #reply {
+    display: none;
+    margin-top: 14px;
+    color: #d6537f;
+    font-size: 20px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Pick any one option, Gunjan bae 💗</h2>
+
+  <div id="options">
+    <div><button class="apology" id="apologyBtn">1. An apology for if I ever hurt you</button></div>
+    <div><button class="leave" id="leaveBtn">2. Leave you alone</button></div>
+  </div>
+
+  <div id="message">
+    Sorry. Sometimes I do get more angry, but I just love you. I feel insecure that I would lose you,
+    and I genuinely don't wanna lose you. I feel sad that even when you wake up, or at night,
+    it's not me that comes first in your mind, and it's not me you genuinely want to text.
+    That makes me wonder: even though I love her, is she still obsessed with me?
+    I apologise. I just wanna be close to you. I want you to choose me, at the start and at the end.
+    I feel sad that I'm not the first thought in your mind, but I guess we'll fix it together, right? 🥺
+    <div style="text-align:center; margin-top:12px;">
+      <button class="love" id="loveBtn">I love you ❤️</button>
+      <button class="shush" id="shushBtn">Shush</button>
+    </div>
+  </div>
+
+  <div id="reply">I love you too, always 💕</div>
+</div>
+
+<script>
+  function makeRunner(btn) {
+    function run(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      btn.classList.add('runner');
+      const maxX = window.innerWidth - btn.offsetWidth - 10;
+      const maxY = window.innerHeight - btn.offsetHeight - 10;
+      btn.style.left = Math.max(10, Math.random() * maxX) + 'px';
+      btn.style.top = Math.max(10, Math.random() * maxY) + 'px';
+    }
+    ['mouseover', 'mousedown', 'click', 'touchstart'].forEach(ev =>
+      btn.addEventListener(ev, run, { passive: false })
+    );
+  }
+
+  makeRunner(document.getElementById('leaveBtn'));
+  makeRunner(document.getElementById('shushBtn'));
+
+  document.getElementById('apologyBtn').addEventListener('click', () => {
+    document.getElementById('options').style.display = 'none';
+    document.getElementById('message').style.display = 'block';
+  });
+
+  document.getElementById('loveBtn').addEventListener('click', () => {
+    document.getElementById('message').style.display = 'none';
+    document.getElementById('shushBtn').style.display = 'none';
+    document.getElementById('reply').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
